@@ -2,24 +2,32 @@ import { useState } from 'react';
 import profile from './profile.jpeg';
 import './App.css';
 import Documentacion from './Documentacion';
+import Documentacion2 from './Documentacion2';
 
 function App() {
-  const [mostrarDoc, setMostrarDoc] = useState(false);
+  const [pagina, setPagina] = useState("inicio");
 
-  if (mostrarDoc) {
-    return <Documentacion volver={() => setMostrarDoc(false)} />;
+  // Si está en Documentación 1
+  if (pagina === "doc1") {
+    return <Documentacion volver={() => setPagina("inicio")} />;
   }
 
+  // Si está en Documentación 2
+  if (pagina === "doc2") {
+    return <Documentacion2 volver={() => setPagina("inicio")} />;
+  }
+
+  // Página principal
   return (
     <div className="App">
       <div className="container">
         <img src={profile} alt="perfil" className="profile-img" />
 
-        <h1>Evaluación parcial 1</h1>
+        <h1>ANALISIS Y DISEÑO DE SOFTWARE</h1>
 
         <h2>Alumno(a): Kevin Hernandez Ramos</h2>
 
-        {/* LINK EXTERNO SEGURO */}
+        {/* LINKEDIN */}
         <a
           href="https://www.linkedin.com/in/kevin-jovany-hernandez-ramos-325b283a4/"
           target="_blank"
@@ -29,18 +37,28 @@ function App() {
           LINKEDIN DE MI PERFIL
         </a>
 
-        {/* BOTÓN EN VEZ DE <a> SIN href */}
+        {/* DOCUMENTACION PARCIAL 1 */}
         <a
-          onClick={() => setMostrarDoc(true)}
-          className="link"
-          style={{
-            background: 'none',
-            border: 'none',
-            padding: 0,
-            cursor: 'pointer'
+          href="#"
+          onClick={(e) => {
+            e.preventDefault();
+            setPagina("doc1");
           }}
+          className="link"
         >
           DOCUMENTACIÓN PARCIAL 1
+        </a>
+
+        {/* DOCUMENTACION PARCIAL 2 */}
+        <a
+          href="#"
+          onClick={(e) => {
+            e.preventDefault();
+            setPagina("doc2");
+          }}
+          className="link"
+        >
+          DOCUMENTACIÓN PARCIAL 2
         </a>
       </div>
     </div>

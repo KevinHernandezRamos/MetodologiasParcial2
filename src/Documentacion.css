@@ -33,7 +33,7 @@
 }
 
 /* Botones */
-.btn {
+.doc-btn {
   display: block;
   width: 100%;
   padding: 15px;
@@ -45,24 +45,24 @@
   font-weight: bold;
   cursor: pointer;
   text-decoration: none;
+  transition: 0.2s ease;
 }
 
 /* Colores */
-.blue {
+.doc-blue {
   background: #0d6efd;
 }
 
-.green {
+.doc-green {
   background: #198754;
 }
 
-.dark {
+.doc-dark {
   background: #212529;
 }
 
 /* Hover */
-.btn:hover {
+.doc-btn:hover {
   opacity: 0.92;
   transform: translateY(-2px);
-  transition: 0.2s ease;
 }
