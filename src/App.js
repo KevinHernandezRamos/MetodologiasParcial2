@@ -7,17 +7,14 @@ import Documentacion2 from './Documentacion2';
 function App() {
   const [pagina, setPagina] = useState("inicio");
 
-  // Si está en Documentación 1
   if (pagina === "doc1") {
     return <Documentacion volver={() => setPagina("inicio")} />;
   }
 
-  // Si está en Documentación 2
   if (pagina === "doc2") {
     return <Documentacion2 volver={() => setPagina("inicio")} />;
   }
 
-  // Página principal
   return (
     <div className="App">
       <div className="container">
@@ -39,7 +36,7 @@ function App() {
 
         {/* DOCUMENTACION PARCIAL 1 */}
         <a
-          href="#"
+          href="/"
           onClick={(e) => {
             e.preventDefault();
             setPagina("doc1");
@@ -51,7 +48,7 @@ function App() {
 
         {/* DOCUMENTACION PARCIAL 2 */}
         <a
-          href="#"
+          href="/"
           onClick={(e) => {
             e.preventDefault();
             setPagina("doc2");
